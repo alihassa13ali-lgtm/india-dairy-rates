@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#176b3a"><title>India Dairy Rates</title>
+<style>
+:root{--s:#f28c28;--g:#176b3a;--d:#104b2a;--ink:#18251d;--muted:#68766d;--bg:#f4f7f4;--line:#e2e9e3}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,Arial,sans-serif}
+header{background:linear-gradient(180deg,var(--s) 0 33.33%,#fff 33.33% 66.66%,var(--g) 66.66%);padding:8px}
+.hero{background:#ffffffed;text-align:center;padding:24px 14px 20px}.brand{font-weight:850;letter-spacing:.04em;font-size:clamp(22px,5vw,32px);color:var(--d);margin:0}.tag{margin:6px 0 0;color:#536257;font-size:14px}
+.wrap{max-width:960px;margin:auto;padding:18px 14px 40px}.top{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.pill{border-radius:999px;background:#e6f2e9;color:var(--d);font-size:12px;font-weight:700;padding:7px 11px}.date{font-size:13px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr;gap:14px}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:17px;box-shadow:0 4px 16px #14321e0a}
+h2{font-size:19px;margin:0 0 13px;color:var(--d)}h3{font-size:16px;margin:0 0 10px}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:10px}label{display:block;font-size:12px;font-weight:700;color:#536257;margin-bottom:5px}
+input,select,button{font:inherit}input,select{width:100%;border:1px solid #d5dfd7;border-radius:10px;padding:11px 10px;background:white;color:var(--ink);min-width:0}
+.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:520px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);font-size:13px}th{background:#f0f6f1;color:#3e5946;font-size:12px}
+.empty{text-align:center;padding:25px 12px;color:var(--muted);font-size:14px}.note{background:#fff5df;border:1px solid #f1dfb7;color:#76531a;padding:12px;border-radius:11px;font-size:12px;line-height:1.5;margin-top:12px}
+.btn{border:0;border-radius:10px;padding:11px 14px;font-weight:750;cursor:pointer}.primary{background:var(--g);color:white}.secondary{background:#eaf2ec;color:var(--d)}.danger{background:#fff0ef;color:#a42b25}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.adminhead{display:flex;justify-content:space-between;align-items:center;gap:10px}.form{display:grid;grid-template-columns:1fr 1fr;gap:10px}.full{grid-column:1/-1}
+.small{font-size:12px;color:var(--muted);line-height:1.5}.hidden{display:none!important}footer{text-align:center;color:#718076;font-size:12px;padding:20px}
+@media(min-width:760px){.grid{grid-template-columns:1.15fr .85fr}.span2{grid-column:1/-1}}@media(max-width:430px){.filters,.form{grid-template-columns:1fr}.full{grid-column:auto}.wrap{padding:14px 11px 30px}}
+</style></head>
+<body>
+<header><div class="hero"><p class="brand">INDIA DAIRY RATES</p><p class="tag">Daily Milk Mandi Buying Rates</p></div></header>
+<main class="wrap">
+<div class="top"><span class="pill">🇮🇳 India · Gujarat launch</span><span class="date" id="today"></span></div>
+<section class="grid">
+<div class="card"><h2>📍 Find mandi rates</h2><div class="filters">
+<div><label>State</label><select><option>Gujarat</option></select></div>
+<div><label>City / Mandi</label><select><option>Anand</option></select></div>
+<div><label for="typeFilter">Milk type</label><select id="typeFilter"><option value="">All types</option><option>Cow</option><option>Buffalo</option><option>Mixed</option></select></div>
+<div><label for="unitFilter">Unit</label><select id="unitFilter"><option value="">All units</option><option>₹/kg</option><option>₹/litre</option><option>₹/40 kg</option></select></div>
+</div></div>
+<div class="card"><h2>About this page</h2><p class="small">First working version for Gujarat and Anand. Rates appear only after they are entered with a date and source.</p><div class="note">Rates may vary by mandi, milk quality and fat/SNF. Verify every rate before relying on it.</div></div>
+<div class="card span2"><h2>🥛 Mandi buying rates</h2><div class="tablewrap"><table><thead><tr><th>Date</th><th>Milk</th><th>Rate</th><th>Unit</th><th>Source</th></tr></thead><tbody id="rows"></tbody></table></div><div class="empty hidden" id="empty">No verified rates have been added yet.</div><p class="small" id="count">Showing records from the latest 10 days.</p></div>
+<div class="card span2"><div class="adminhead"><div><h2 style="margin:0">⚙️ Rate manager</h2><p class="small" style="margin:5px 0 0">Add or remove rates on this device.</p></div><button class="btn secondary" id="toggle" type="button">Open manager</button></div>
+<div id="panel" class="hidden" style="margin-top:16px"><form id="form" class="form">
+<div><label for="rdate">Rate date</label><input id="rdate" type="date" required></div>
+<div><label for="rtype">Milk type</label><select id="rtype"><option>Cow</option><option>Buffalo</option><option>Mixed</option></select></div>
+<div><label for="value">Rate (numbers only)</label><input id="value" type="number" min="0" step="0.01" placeholder="e.g. 42" required></div>
+<div><label for="unit">Unit</label><select id="unit"><option>₹/kg</option><option>₹/litre</option><option>₹/40 kg</option></select></div>
+<div class="full"><label for="source">Source / mandi name</label><input id="source" maxlength="100" placeholder="Where was this rate verified?" required></div>
+<div class="full actions"><button class="btn primary" type="submit">Save rate</button><button class="btn secondary" type="reset">Clear form</button></div>
+</form><p class="small">Important: data is saved only in this browser on this device. It does not sync to other phones or publish online.</p><div class="actions"><button class="btn danger" id="clear" type="button">Delete all saved rates</button></div></div></div>
+</section></main><footer>INDIA DAIRY RATES · Gujarat pilot · 10-day rate history</footer>
+<script>
+const KEY="indiaDairyRates_v1", $=id=>document.getElementById(id);
+const iso=d=>{let x=new Date(d);x.setMinutes(x.getMinutes()-x.getTimezoneOffset());return x.toISOString().slice(0,10)};
+$("today").textContent="Today: "+new Date().toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"});
+$("rdate").value=iso(new Date());
+function get(){try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){return []}}
+function clean(a){let min=new Date();min.setDate(min.getDate()-9);return a.filter(x=>x.date>=iso(min))}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function render(){let all=get(),a=clean(all);if(a.length!==all.length)localStorage.setItem(KEY,JSON.stringify(a));
+let t=$("typeFilter").value,u=$("unitFilter").value;a=a.filter(x=>(!t||x.type===t)&&(!u||x.unit===u)).sort((x,y)=>y.date.localeCompare(x.date));
+$("rows").innerHTML=a.map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.type)}</td><td><b>₹${Number(x.value).toLocaleString("en-IN")}</b></td><td>${esc(x.unit)}</td><td>${esc(x.source)}</td></tr>`).join("");
+$("empty").classList.toggle("hidden",a.length>0);$("count").textContent=`Showing ${a.length} record(s) from the latest 10 days.`}
+$("form").addEventListener("submit",e=>{e.preventDefault();let x={date:$("rdate").value,type:$("rtype").value,value:Number($("value").value),unit:$("unit").value,source:$("source").value.trim()};if(!x.date||!Number.isFinite(x.value)||x.value<0||!x.source)return;let a=clean(get());a.push(x);localStorage.setItem(KEY,JSON.stringify(a));$("form").reset();$("rdate").value=iso(new Date());render()});
+$("toggle").addEventListener("click",()=>{$("panel").classList.toggle("hidden");$("toggle").textContent=$("panel").classList.contains("hidden")?"Open manager":"Close manager"});
+$("typeFilter").addEventListener("change",render);$("unitFilter").addEventListener("change",render);
+$("clear").addEventListener("click",()=>{if(confirm("Delete all rates saved in this browser?")){localStorage.removeItem(KEY);render()}});
+render();
+</script></body></html>
